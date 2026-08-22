@@ -1,0 +1,5 @@
+# host-side secrets and runtime state -- never in git
+.env
+data/
+__pycache__/
+*.pyc

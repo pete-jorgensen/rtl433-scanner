@@ -1,0 +1,71 @@
+{
+  "_comment": "Band-scan presets. Copied to /data/presets.json on first start and editable there (the /scan page reads it live). A preset is a list of steps; each step retunes the receiver, optionally changes the sample rate and enables extra decoders (rtl_433 protocol numbers -- `rtl_433 -R help`), and listens for `minutes`. Every scan ends by restoring HOME_FREQ / HOME_SAMPLE_RATE and disabling the decoders it enabled. Only add a band rtl_433 can actually decode: a step on a band with no matching decoder always shows nothing.",
+  "presets": [
+    {
+      "name": "tpms-315",
+      "title": "315 MHz \u2014 US tire-pressure sensors, garage/car remotes",
+      "steps": [
+        {
+          "freq_hz": 315000000,
+          "minutes": 5
+        }
+      ]
+    },
+    {
+      "name": "eu-868",
+      "title": "868.3 MHz \u2014 EU ISM weather stations and sensors",
+      "steps": [
+        {
+          "freq_hz": 868300000,
+          "minutes": 5
+        }
+      ]
+    },
+    {
+      "name": "us-915-meters",
+      "title": "915 MHz \u2014 US ISM: ERT/SCM utility meters, Neptune R900, Badger ORION (1.2 Msps)",
+      "steps": [
+        {
+          "freq_hz": 915000000,
+          "sample_rate": 1200000,
+          "protocols": [
+            149,
+            154,
+            160,
+            161,
+            223,
+            228
+          ],
+          "minutes": 8
+        }
+      ]
+    },
+    {
+      "name": "survey",
+      "title": "Survey \u2014 315, 868.3 and 915 MHz, 5 min each",
+      "steps": [
+        {
+          "freq_hz": 315000000,
+          "minutes": 5
+        },
+        {
+          "freq_hz": 868300000,
+          "minutes": 5
+        },
+        {
+          "freq_hz": 915000000,
+          "sample_rate": 1200000,
+          "protocols": [
+            149,
+            154,
+            160,
+            161,
+            223,
+            228
+          ],
+          "minutes": 5
+        }
+      ]
+    }
+  ]
+}
