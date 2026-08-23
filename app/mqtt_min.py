@@ -2,8 +2,8 @@
 """mqtt_min.py — a dependency-free MQTT 5.0 client, enough to publish and self-test.
 
 Why not paho-mqtt: this runs on small single-board hosts with no project venv, where a
-`pip install` into the system python is exactly the kind of host-specific mutation the
-tree's portability rule exists to avoid. Publishing a few hundred small retained messages
+`pip install` into the system python is exactly the kind of host-specific mutation a
+self-contained deployment avoids. Publishing a few hundred small retained messages
 needs about 200 lines of protocol, so it ships here instead of becoming a deployment
 dependency.
 

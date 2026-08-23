@@ -6,6 +6,11 @@ that decodes, and serves the result as a browsable table. It can also retune the
 dongle for a time-boxed survey of other bands (315 / 868 / 915 MHz) to answer "is there
 anything over there worth a second receiver?", then always puts it back.
 
+![The device table: every transmitter heard, with model, id, signal and the fields it sends](img/devices.png)
+
+*(Both screenshots are of the service running against invented devices, not a real
+receiver's inventory — see the privacy note below.)*
+
 ```mermaid
 flowchart LR
     RX["rtl_433 receiver<br/>-M level -M protocol<br/>-F mqtt -F http://0.0.0.0:8433"]
@@ -70,6 +75,8 @@ radio traffic before running it anywhere but your own home.
   listener that came up with no receiver behind it is unhealthy rather than quietly idle.
 
 ## The band scan, and why it is safe to leave running
+
+![The band-scan control: choose a preset, start it, and the receiver returns to 433.92 MHz](img/band-scan.png)
 
 With one dongle, a scan silences the 433 MHz sensors for its duration — anything that
 depends on them will read `unavailable` until it ends. The design is therefore
