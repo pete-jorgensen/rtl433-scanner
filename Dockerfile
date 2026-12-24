@@ -8,7 +8,7 @@
 #   /app    the code
 #   /seed   presets.json as shipped in git
 #   /data   the host volume: scanner.db, presets.json (editable), labels, audit log
-FROM python:3.12-slim-bookworm
+FROM python:3.15-slim-bookworm
 WORKDIR /app
 COPY app/ /app/
 COPY seed/ /seed/
