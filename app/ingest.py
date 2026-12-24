@@ -38,7 +38,8 @@ class Ingest(threading.Thread):
     def _session(self):
         c = self.cfg
         m = Mqtt(c.mqtt_host, c.mqtt_port, c.mqtt_user, c.mqtt_pass,
-                 client_id="%s-sub" % c.slug, keepalive=60)
+                 client_id="%s-sub" % c.slug, keepalive=60,
+                 tls=c.mqtt_tls, cafile=c.mqtt_cafile)
         with m:
             rc = m.subscribe(c.events_topic, qos=0)
             if rc >= 0x80:

@@ -112,7 +112,8 @@ class Publisher(threading.Thread):
     def _session(self):
         c = self.cfg
         m = Mqtt(c.mqtt_host, c.mqtt_port, c.mqtt_user, c.mqtt_pass, client_id="%s-pub" % c.slug,
-                 keepalive=60, will=("%s/availability" % c.slug, "offline", True))
+                 keepalive=60, will=("%s/availability" % c.slug, "offline", True),
+                 tls=c.mqtt_tls, cafile=c.mqtt_cafile)
         with m:
             for topic, cfgd in self._configs():
                 rc = m.publish(topic, json.dumps(cfgd), qos=1, retain=True)
@@ -153,7 +154,8 @@ class Publisher(threading.Thread):
         """Best effort at exit: a clean disconnect does not fire the LWT."""
         try:
             with Mqtt(self.cfg.mqtt_host, self.cfg.mqtt_port, self.cfg.mqtt_user, self.cfg.mqtt_pass,
-                      client_id="%s-bye" % self.cfg.slug) as m:
+                      client_id="%s-bye" % self.cfg.slug,
+                      tls=self.cfg.mqtt_tls, cafile=self.cfg.mqtt_cafile) as m:
                 m.publish("%s/availability" % self.cfg.slug, "offline", qos=1, retain=True)
         except (MqttError, OSError):
             pass

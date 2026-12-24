@@ -33,7 +33,11 @@ class Config:
         g = env.get
         self.rtl433_http = g("RTL433_HTTP", "").rstrip("/")
         self.mqtt_host = g("MQTT_HOST", "")
-        self.mqtt_port = int(g("MQTT_PORT", "1883"))
+        # MQTT_TLS=1: TLS verified against the system CAs; MQTT_HOST must then be the
+        # broker's NAME as in its certificate, not its IP. The port defaults to 8883 with TLS.
+        self.mqtt_tls = g("MQTT_TLS", "").strip().lower() in ("1", "true", "yes", "on")
+        self.mqtt_cafile = g("MQTT_CAFILE", "") or None
+        self.mqtt_port = int(g("MQTT_PORT", "") or ("8883" if self.mqtt_tls else "1883"))
         self.mqtt_user = g("MQTT_USER", "") or None
         self.mqtt_pass = g("MQTT_PASS", "") or None
         self.events_topic = g("EVENTS_TOPIC", "rtl_433/events")

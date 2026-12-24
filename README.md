@@ -119,7 +119,8 @@ label change) and the scan marker.
 | Variable | Default | What it is |
 | --- | --- | --- |
 | `RTL433_HTTP` | `http://rtl433-receiver:8433` | rtl_433's HTTP command API. Required. |
-| `MQTT_HOST` / `MQTT_PORT` | `mqtt-broker` / `1883` | The broker. Host required. |
+| `MQTT_HOST` / `MQTT_PORT` | `mqtt-broker` / `1883` (`8883` with TLS) | The broker. Host required. |
+| `MQTT_TLS` / `MQTT_CAFILE` | off / system CAs | `1` connects over verified TLS (use the broker's name as host). `MQTT_CAFILE` replaces the CA store. |
 | `MQTT_USER` / `MQTT_PASS` | `rtl433scan` / — | Its own broker account: read the events topic, read/write `rtl433scan/#` and `homeassistant/+/rtl433scan/#`. |
 | `EVENTS_TOPIC` | `rtl_433/events` | The receiver's JSON event stream. |
 | `SLUG` | `rtl433scan` | Prefix for this service's own MQTT topics and entity ids. |

@@ -1,0 +1,12 @@
+# Weekly update PRs for the container's base image and for the actions the workflow uses.
+# The app uses the Python standard library only, so there is no pip entry.
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

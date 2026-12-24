@@ -22,6 +22,7 @@ import time
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+import tls_serve
 import ui
 from receiver import ReceiverError
 
@@ -132,6 +133,9 @@ def serve(cfg, db, state, scan):
                 return self._send(200 if ok else 409, {"accepted": ok, "reason": why})
             return self._send(404, {"error": "not found"})
 
+    # Extra listeners -- HTTPS from a certificate mounted at /certs, and plain :80 for a
+    # bare-hostname URL -- when WEB_HTTPS_PORT / WEB_HTTP_ALT_PORT are set. Fail-soft, and cfg.port stays canonical: the healthcheck reads it.
+    tls_serve.start_extra(H, log=log.info)
     srv = ThreadingHTTPServer(("0.0.0.0", cfg.port), H)
     srv.daemon_threads = True
     srv.serve_forever()
